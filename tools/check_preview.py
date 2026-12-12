@@ -166,9 +166,9 @@ assert "edgeWeight:letterCount===30?1.5:1" in t
 assert "r.classList.add('expanded-latin-row')" in t
 assert "renderRow(row,L.geometry)" in t
 
-# Both on-screen Space controls use the same action.
+# Space is available from the keyboard row below the letters.
 assert "sp.onclick=spaceAction" in t
-assert "document.getElementById('addSpace').onclick=spaceAction" in t
+assert 'id="addSpace"' not in t
 
 # Physical keyboard input is mapped by hardware key position rather than
 # the active OS keyboard layout. Space still accepts the highlighted completion.
