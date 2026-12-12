@@ -92,6 +92,9 @@ TSV/корпусных данных отдельными скриптами.
   4. **International Touch** — полная сенсорная версия International с той же
      раскладкой символов (iOS, iPadOS, Gboard).
 
+  **By letter frequency** — экспериментальная раскладка по частоте букв.
+  Все буквы доступны на основном слое или через Shift.
+
   [Подробнее о вариантах](preview/README.md#kazakh-arabic-layout-variants).
 - **Кириллица (`kk-Cyrl`)** — экранная клавиатура превью адаптирована из
   Keyman **Kazakh Basic** touch layout.

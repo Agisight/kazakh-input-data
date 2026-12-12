@@ -3,9 +3,9 @@
 `kk-Arab/` contains the shared interactive preview for the Kazakh Arabic,
 Cyrillic and Latin datasets.
 
-Keyboard layout sources stay in the separate `Agisight/ios-system-keyboard`
-repository. The preview reads the Arabic mobile layouts plus the experimental
-Kazakh Latin macOS desktop layouts from that repository at build time.
+The preview reads the shared Arabic mobile layouts and experimental Kazakh
+Latin macOS layouts from `Agisight/ios-system-keyboard` at build time. The
+experimental **By letter frequency** layout lives in this preview.
 
 The macOS desktop preview exposes two physical geometries:
 
@@ -24,7 +24,7 @@ are also explicitly experimental and are not presented as finalized standards.
 
 ## Kazakh Arabic layout variants
 
-The preview opens on **Default**. On a physical keyboard, punctuation keys follow the Töte mapping (`,` → `،`, `;` → `؛`, Shift `/` → `؟`, `[`/`]` and `<`/`>` mirrored, Shift `{`/`}` → `»`/`«`). Select **Arabic** to switch between four 3-row layouts that share the same
+The preview opens on **Default**. On a physical keyboard, punctuation keys follow the Töte mapping (`,` → `،`, `;` → `؛`, Shift `/` → `؟`, `[`/`]` and `<`/`>` mirrored, Shift `{`/`}` → `»`/`«`). Select **Arabic** to switch between five 3-row layouts that share the same
 letters and differ in key placement:
 
 | Variant | Source file | Notes |
@@ -33,10 +33,12 @@ letters and differ in key placement:
 | Default Touch | `kaz-arab-3-rows-default-touch.yaml` | No Shift key; `گ ح` on the main layer, `ا → ف` by long-press |
 | International | `kaz-arab-3-rows.yaml` | Original layout; four extra letters via Shift and long-press |
 | International Touch | `kaz-arab-3-rows-international-touch.yaml` | No Shift key; `ح → ھ` by long-press |
+| By letter frequency | [`kaz-arab-3-rows-frequency.yaml`](kk-Arab/kaz-arab-3-rows-frequency.yaml) | Experimental; four letters on Shift, with punctuation from Default |
 
 ### Order and use cases
 
-The selector lists the variants in recommended order. **Default** and
+The selector lists the four shared variants in recommended order, followed by
+**By letter frequency** for testing. **Default** and
 **International** are two layout families; each has a physical-keyboard layout
 and a touch adaptation for phones and tablets.
 
@@ -50,12 +52,12 @@ and a touch adaptation for phones and tablets.
 Offering both families supports both regional typing traditions instead of
 moving every Kazakh Arabic user to a single layout.
 
-The selector reads each variant's long-press file from
-`Agisight/ios-system-keyboard`; the caption under the keyboard names the
-source layout file. The variants were contributed by Murat Karibay (see the
-keyboard repository's `layout/kaz/README.md`).
+The selector reads long-press punctuation from `Agisight/ios-system-keyboard`.
+The caption under each keyboard names its layout source. The shared variants
+were contributed by Murat Karibay (see the keyboard repository's
+`layout/kaz/README.md`).
 
-`layout-snapshot.json` records all four variants for the pinned
+`layout-snapshot.json` records the preview variants using the pinned
 `ios-system-keyboard` commit and can be regenerated with:
 
 ```bash
@@ -63,7 +65,7 @@ python3 preview/kk-Arab/build_preview.py --keyboard-repo ../ios-system-keyboard 
   --write-snapshot preview/kk-Arab/layout-snapshot.json --source-commit <commit>
 ```
 
-`python3 -m unittest tests/test_arab_variants.py` checks the snapshot: all four
+`python3 -m unittest tests/test_arab_variants.py` checks the snapshot: all five
 variants exist, every extra letter is reachable on screen or by long-press, and
 the touch variants have no Shift key.
 

@@ -213,7 +213,9 @@ assert "function arabLayout()" in t
 match = re.search(r"const ARAB_VARIANTS=(\{.*?\});\nlet arabVariant=", t, re.S)
 assert match, "ARAB_VARIANTS must be embedded"
 variants = json.loads(match.group(1))
-assert list(variants) == ["default", "default-touch", "international", "international-touch"], list(variants)
+assert list(variants) == [
+    "default", "default-touch", "international", "international-touch", "frequency",
+], list(variants)
 extra_letters = set("\u0621\u0641\u062d\u06be\u0639\u0686\u06ad\u06c6\u06af")
 for key, variant in variants.items():
     on_screen = {

@@ -1,0 +1,19 @@
+displayNames:
+  en: Kazakh (Arabic) (by letter frequency)
+  ru: Казахский (арабская письменность) (по частоте букв)
+  kaz: قازاقشا (تٶتە) (ءارىپ جيىلىگى بويىنشا)
+
+ABC: 'ABC'
+
+iOS:
+  primary:
+    layers:
+      default: |
+        ح ش ج ك پ و ي ق ب ع
+        س ل ت ن ا ى ە ر د
+        \s{shift} ۋ ز م ڭ گ ء ۇ \s{backspace}
+
+      shift: |
+        ح ش ج ك پ و ي ق ب ع
+        س ل ت ۆ ف چ ھ ر د
+        \s{shift} ۋ ز م ڭ گ ء ۇ \s{backspace}
