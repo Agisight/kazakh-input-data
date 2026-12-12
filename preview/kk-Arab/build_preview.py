@@ -127,6 +127,32 @@ def read_arab_variants(keyboard_repo):
             "source": f"Arabic \u00b7 {label} \u00b7 Agisight/ios-system-keyboard \u00b7 {variant['source_path']}",
         })
         variants[key] = variant
+
+    filename = "kaz-arab-3-rows-frequency.yaml"
+    data = load_yaml(HERE / filename)
+    default = variants["default"]
+    layers = {
+        key: rows(value) for key, value in data["iOS"]["primary"]["layers"].items()
+    }
+    for key in ("symbols-1", "symbols-2"):
+        layers[key] = default["layers"][key]
+    variants["frequency"] = {
+        "key": "frequency",
+        "label": "By letter frequency",
+        "short": "By frequency",
+        "note": "Experimental · Use Shift for ۆ, ف, چ and ھ",
+        "source": f"Arabic · By letter frequency · Agisight/kazakh-input-data · {filename}",
+        "source_path": f"preview/kk-Arab/{filename}",
+        "longpress_path": default["longpress_path"],
+        "display_name": data["displayNames"]["en"],
+        "abc": data["ABC"],
+        "layers": layers,
+        "longpress": {
+            key: alternatives
+            for key, alternatives in default["longpress"].items()
+            if not key.isalpha()
+        },
+    }
     return variants
 
 

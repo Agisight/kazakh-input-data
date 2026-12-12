@@ -6,7 +6,7 @@ SNAPSHOT = Path(__file__).resolve().parents[1] / "preview" / "kk-Arab" / "layout
 # letters that are not on every plain keyboard row: hamza, feh, hah, heh doachashmee,
 # ain, cheh, ng, oe, gaf
 EXTRA_LETTERS = set("\u0621\u0641\u062d\u06be\u0639\u0686\u06ad\u06c6\u06af")
-EXPECTED = ["default", "default-touch", "international", "international-touch"]
+EXPECTED = ["default", "default-touch", "international", "international-touch", "frequency"]
 
 
 def letters(rows):
@@ -57,6 +57,24 @@ class ArabVariantsTest(unittest.TestCase):
         for key, variant in self.variants.items():
             with self.subTest(key):
                 self.assertTrue(variant["longpress_path"].startswith("layout/kaz/"))
+
+    def test_frequency_uses_shift_and_retains_backspace_and_punctuation(self):
+        frequency = self.variants["frequency"]
+        default = self.variants["default"]
+        layers = frequency["layers"]
+        alphabet = set(letters(layers["default"])) | set(letters(layers["shift"]))
+        self.assertEqual(len(alphabet), 30)
+        self.assertEqual(alphabet - set(letters(layers["default"])), set("ۆفچھ"))
+        for layer in ("default", "shift"):
+            self.assertEqual(layers[layer][2][0], "\\s{shift}")
+            self.assertEqual(layers[layer][2][-1], "\\s{backspace}")
+            self.assertEqual([len(letters([row])) for row in layers[layer]], [10, 9, 7])
+        for layer in ("symbols-1", "symbols-2"):
+            self.assertEqual(layers[layer], default["layers"][layer])
+        self.assertEqual(frequency["longpress"], {
+            key: alternatives for key, alternatives in default["longpress"].items()
+            if not key.isalpha()
+        })
 
     def test_preview_opens_on_default(self):
         template = (SNAPSHOT.parent / "template.html").read_text(encoding="utf-8")

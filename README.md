@@ -140,6 +140,9 @@ be selected explicitly.
   4. **International Touch** — a complete touchscreen adaptation of
      International with the same character mapping.
 
+  **By letter frequency** is also available as an experimental layout.
+  All letters are available on the base or Shift layer.
+
   [Arabic variant details](https://github.com/Agisight/kazakh-input-data/blob/main/preview/README.md#kazakh-arabic-layout-variants).
 - **Cyrillic (`kk-Cyrl`)** — the preview keyboard is adapted from the Keyman
   **Kazakh Basic** touch layout. The selector offers **4 rows** (four rows,
