@@ -140,7 +140,7 @@ def read_arab_variants(keyboard_repo):
         "key": "frequency",
         "label": "By letter frequency",
         "short": "By frequency",
-        "note": "Experimental · Use Shift for ۆ, ف, چ and ھ",
+        "note": "Experimental · Shift for ۆ\u200e, ھ\u200e, چ\u200e and ف\u200e",
         "source": f"Arabic · By letter frequency · Agisight/kazakh-input-data · {filename}",
         "source_path": f"preview/kk-Arab/{filename}",
         "longpress_path": default["longpress_path"],

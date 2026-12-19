@@ -52,6 +52,33 @@ and a touch adaptation for phones and tablets.
 Offering both families supports both regional typing traditions instead of
 moving every Kazakh Arabic user to a single layout.
 
+### By letter frequency («Оңтайлы»)
+
+**By letter frequency** follows Murat Karibay's «Оңтайлы» ("optimal") sheet.
+Letters sit on QWERTY positions, with the most frequent ones in the middle of
+the home row:
+
+| Q | W | E | R | T | Y | U | I | O | P |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ش | ي | ل | د | ب | ڭ | و | ج | ع | ء |
+
+| A | S | D | F | G | H | J | K | L |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| م | ر | ن | ت | ە | ا | ى | ق | پ |
+
+| Z | X | C | V | B | N | M |
+| --- | --- | --- | --- | --- | --- | --- |
+| گ | ز | س | ۇ | ح | ك | ۋ |
+
+Shift turns **F G H J** into **ۆ ھ چ ف**. Frequencies come from 4,495,204
+letters in the six volumes of the novel «Қылмыс»: **J** ى 13.86%, **H** ا
+13.05%, **G** ە 7.86%. The home row carries 61.14% of letters, the six keys
+D–K 50.39% and G + H alone 20.92%.
+
+On a physical keyboard the sheet also puts `؛` on `;` and `،` on `,`, with
+Shift giving `:` and `؟` on `/`. The touch preview takes its symbol pages and
+punctuation long-presses from **Default**.
+
 The selector reads long-press punctuation from `Agisight/ios-system-keyboard`.
 The caption under each keyboard names its layout source. The shared variants
 were contributed by Murat Karibay (see the keyboard repository's

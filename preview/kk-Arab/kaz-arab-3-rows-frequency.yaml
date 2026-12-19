@@ -8,12 +8,14 @@ ABC: 'ABC'
 iOS:
   primary:
     layers:
+      # Murat Karibay's «Оңтайлы» layout. Letters sit on QWERTY positions:
+      # Q–P, A–L and Z–M, left to right. Shift F G H J gives ۆ ھ چ ف.
       default: |
-        ح ش ج ك پ و ي ق ب ع
-        س ل ت ن ا ى ە ر د
-        \s{shift} ۋ ز م ڭ گ ء ۇ \s{backspace}
+        ش ي ل د ب ڭ و ج ع ء
+        م ر ن ت ە ا ى ق پ
+        \s{shift} گ ز س ۇ ح ك ۋ \s{backspace}
 
       shift: |
-        ح ش ج ك پ و ي ق ب ع
-        س ل ت ۆ ف چ ھ ر د
-        \s{shift} ۋ ز م ڭ گ ء ۇ \s{backspace}
+        ش ي ل د ب ڭ و ج ع ء
+        م ر ن ۆ ھ چ ف ق پ
+        \s{shift} گ ز س ۇ ح ك ۋ \s{backspace}
