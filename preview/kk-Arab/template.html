@@ -161,7 +161,7 @@
 <script>
 const ARAB_LAYOUT=__LAYOUT__;
 const ARAB_VARIANTS=__ARAB_VARIANTS__;
-let arabVariant='default';
+let arabVariant=Object.keys(ARAB_VARIANTS)[0];
 function arabLayout(){return ARAB_VARIANTS[arabVariant]||ARAB_LAYOUT}
 const MACOS_LAYOUT=__MACOS_LAYOUT__;
 const MACOS_LAYOUTS=__MACOS_LAYOUTS__;

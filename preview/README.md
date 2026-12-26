@@ -5,7 +5,7 @@ Cyrillic and Latin datasets.
 
 The preview reads the shared Arabic mobile layouts and experimental Kazakh
 Latin macOS layouts from `Agisight/ios-system-keyboard` at build time. The
-experimental **By letter frequency** layout lives in this preview.
+experimental **Frequency-based** layout lives in this preview.
 
 The macOS desktop preview exposes two physical geometries:
 
@@ -24,37 +24,38 @@ are also explicitly experimental and are not presented as finalized standards.
 
 ## Kazakh Arabic layout variants
 
-The preview opens on **Default**. On a physical keyboard, punctuation keys follow the Töte mapping (`,` → `،`, `;` → `؛`, Shift `/` → `؟`, `[`/`]` and `<`/`>` mirrored, Shift `{`/`}` → `»`/`«`). Select **Arabic** to switch between five 3-row layouts that share the same
+The preview opens on **Frequency-based**. On a physical keyboard, punctuation keys follow the Töte mapping (`,` → `،`, `;` → `؛`, Shift `/` → `؟`, `[`/`]` and `<`/`>` mirrored, Shift `{`/`}` → `»`/`«`). Select **Arabic** to switch between five 3-row layouts that share the same
 letters and differ in key placement:
 
 | Variant | Source file | Notes |
 | --- | --- | --- |
-| Default | `kaz-arab-3-rows-default.yaml` | Shift key; `ف گ ح` on the Shift layer |
-| Default Touch | `kaz-arab-3-rows-default-touch.yaml` | No Shift key; `گ ح` on the main layer, `ا → ف` by long-press |
+| Frequency-based | [`kaz-arab-3-rows-frequency.yaml`](kk-Arab/kaz-arab-3-rows-frequency.yaml) | Experimental; four letters on Shift, with punctuation from Standard |
+| Standard | `kaz-arab-3-rows-default.yaml` | Shift key; `ف گ ح` on the Shift layer |
+| Standard Touch | `kaz-arab-3-rows-default-touch.yaml` | No Shift key; `گ ح` on the main layer, `ا → ف` by long-press |
 | International | `kaz-arab-3-rows.yaml` | Original layout; four extra letters via Shift and long-press |
 | International Touch | `kaz-arab-3-rows-international-touch.yaml` | No Shift key; `ح → ھ` by long-press |
-| By letter frequency | [`kaz-arab-3-rows-frequency.yaml`](kk-Arab/kaz-arab-3-rows-frequency.yaml) | Experimental; four letters on Shift, with punctuation from Default |
 
 ### Order and use cases
 
-The selector lists the four shared variants in recommended order, followed by
-**By letter frequency** for testing. **Default** and
+The selector opens on **Frequency-based**. The four shared layouts follow.
+**Standard** and
 **International** are two layout families; each has a physical-keyboard layout
 and a touch adaptation for phones and tablets.
 
 | # | Variant | Proposed platforms | Who it is for |
 | --- | --- | --- | --- |
-| 1 | **Default** — recommended | Physical keyboard: macOS, ChromeOS | The layout most widely used, unofficially, by ethnic Kazakhs in Xinjiang, China. People already install it by hand through third-party `.exe` / `.dmg` packages for Windows and macOS, so it is proposed as the default when Kazakh Arabic is added as an input language. |
-| 2 | **Default Touch** | Touch: iOS, iPadOS, Gboard (Android) | A complete touchscreen adaptation of Default for smartphones and tablets that keeps its characters and functions. |
-| 3 | **International** — alternative | Physical keyboard: macOS, ChromeOS | QWERTY-based: letters follow the Latin letters printed on an ordinary keyboard, so no special keyboard or stickers are needed. Intended for Kazakh speakers in Iran, the Middle East and other regions where standard QWERTY keyboards are common. |
-| 4 | **International Touch** | Touch: iOS, iPadOS, Gboard (Android) | A complete touchscreen adaptation of International that keeps the same character mapping. |
+| 1 | **Frequency-based** | Interactive preview | Experimental layout based on letter frequency. |
+| 2 | **Standard** | Physical keyboard: macOS, ChromeOS | The layout most widely used, unofficially, by ethnic Kazakhs in Xinjiang, China. People already install it by hand through third-party `.exe` / `.dmg` packages for Windows and macOS, so it is proposed as the default when Kazakh Arabic is added as an input language. |
+| 3 | **Standard Touch** | Touch: iOS, iPadOS, Gboard (Android) | A complete touchscreen adaptation of Standard for smartphones and tablets that keeps its characters and functions. |
+| 4 | **International** — alternative | Physical keyboard: macOS, ChromeOS | QWERTY-based: letters follow the Latin letters printed on an ordinary keyboard, so no special keyboard or stickers are needed. Intended for Kazakh speakers in Iran, the Middle East and other regions where standard QWERTY keyboards are common. |
+| 5 | **International Touch** | Touch: iOS, iPadOS, Gboard (Android) | A complete touchscreen adaptation of International that keeps the same character mapping. |
 
 Offering both families supports both regional typing traditions instead of
 moving every Kazakh Arabic user to a single layout.
 
-### By letter frequency («Оңтайлы»)
+### Frequency-based («Оңтайлы»)
 
-**By letter frequency** follows Murat Karibay's «Оңтайлы» ("optimal") sheet.
+**Frequency-based** follows Murat Karibay's «Оңтайлы» ("optimal") sheet.
 Letters sit on QWERTY positions, with the most frequent ones in the middle of
 the home row:
 
@@ -77,7 +78,7 @@ D–K 50.39% and G + H alone 20.92%.
 
 On a physical keyboard the sheet also puts `؛` on `;` and `،` on `,`, with
 Shift giving `:` and `؟` on `/`. The touch preview takes its symbol pages and
-punctuation long-presses from **Default**.
+punctuation long-presses from **Standard**.
 
 The selector reads long-press punctuation from `Agisight/ios-system-keyboard`.
 The caption under each keyboard names its layout source. The shared variants

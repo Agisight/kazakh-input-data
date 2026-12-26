@@ -61,10 +61,10 @@ def read_layout(keyboard_repo):
 # key, layout file (None = the International layout read by read_layout), button label,
 # short label for narrow screens, one-line note shown under the keyboard
 ARAB_VARIANT_SPECS = (
-    ("default", "kaz-arab-3-rows-default.yaml", "Default", "Default",
-     "Recommended \u00b7 the layout most widely used by Kazakhs in Xinjiang, China"),
-    ("default-touch", "kaz-arab-3-rows-default-touch.yaml", "Default Touch", "Def Touch",
-     "Touchscreen version of Default for phones and tablets"),
+    ("default", "kaz-arab-3-rows-default.yaml", "Standard", "Standard",
+     "The layout most widely used by Kazakhs in Xinjiang, China"),
+    ("default-touch", "kaz-arab-3-rows-default-touch.yaml", "Standard Touch", "Std Touch",
+     "Touchscreen version of Standard for phones and tablets"),
     ("international", None, "International", "Intl",
      "QWERTY-based \u00b7 type by the Latin letters on a standard keyboard"
      " \u00b7 for Kazakhs in Iran, the Middle East and beyond"),
@@ -138,10 +138,10 @@ def read_arab_variants(keyboard_repo):
         layers[key] = default["layers"][key]
     variants["frequency"] = {
         "key": "frequency",
-        "label": "By letter frequency",
-        "short": "By frequency",
+        "label": "Frequency-based",
+        "short": "Frequency",
         "note": "Experimental · Shift for ۆ\u200e, ھ\u200e, چ\u200e and ف\u200e",
-        "source": f"Arabic · By letter frequency · Agisight/kazakh-input-data · {filename}",
+        "source": f"Arabic · Frequency-based · Agisight/kazakh-input-data · {filename}",
         "source_path": f"preview/kk-Arab/{filename}",
         "longpress_path": default["longpress_path"],
         "display_name": data["displayNames"]["en"],
@@ -153,6 +153,7 @@ def read_arab_variants(keyboard_repo):
             if not key.isalpha()
         },
     }
+    variants.move_to_end("frequency", last=False)
     return variants
 
 

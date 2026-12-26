@@ -6,7 +6,7 @@ SNAPSHOT = Path(__file__).resolve().parents[1] / "preview" / "kk-Arab" / "layout
 # letters that are not on every plain keyboard row: hamza, feh, hah, heh doachashmee,
 # ain, cheh, ng, oe, gaf
 EXTRA_LETTERS = set("\u0621\u0641\u062d\u06be\u0639\u0686\u06ad\u06c6\u06af")
-EXPECTED = ["default", "default-touch", "international", "international-touch", "frequency"]
+EXPECTED = ["frequency", "default", "default-touch", "international", "international-touch"]
 
 
 def letters(rows):
@@ -76,9 +76,9 @@ class ArabVariantsTest(unittest.TestCase):
             if not key.isalpha()
         })
 
-    def test_preview_opens_on_default(self):
+    def test_preview_opens_on_first_variant(self):
         template = (SNAPSHOT.parent / "template.html").read_text(encoding="utf-8")
-        self.assertIn("let arabVariant='default';", template)
+        self.assertIn("let arabVariant=Object.keys(ARAB_VARIANTS)[0];", template)
 
 
 if __name__ == "__main__":

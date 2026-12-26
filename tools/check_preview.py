@@ -214,8 +214,11 @@ match = re.search(r"const ARAB_VARIANTS=(\{.*?\});\nlet arabVariant=", t, re.S)
 assert match, "ARAB_VARIANTS must be embedded"
 variants = json.loads(match.group(1))
 assert list(variants) == [
-    "default", "default-touch", "international", "international-touch", "frequency",
+    "frequency", "default", "default-touch", "international", "international-touch",
 ], list(variants)
+assert [v["label"] for v in variants.values()] == [
+    "Frequency-based", "Standard", "Standard Touch", "International", "International Touch",
+]
 extra_letters = set("\u0621\u0641\u062d\u06be\u0639\u0686\u06ad\u06c6\u06af")
 for key, variant in variants.items():
     on_screen = {

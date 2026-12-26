@@ -128,20 +128,19 @@ be selected explicitly.
 
 - **Arabic (`kk-Arab`)** — Kazakh Arabic / Töte jazu layouts from
   [`Agisight/ios-system-keyboard`](https://github.com/Agisight/ios-system-keyboard).
-  The selector offers four variants, in recommended order:
-  1. **Default** — the recommended default; the layout most widely used,
+  The demo opens on **Frequency-based**. The five options are:
+  1. **Frequency-based** is an experimental layout.
+     All letters are available on the base or Shift layer.
+  2. **Standard** — the layout most widely used,
      unofficially, by Kazakhs in Xinjiang, China (today installed by hand
      through third-party `.exe` / `.dmg` packages). Physical keyboard.
-  2. **Default Touch** — a complete touchscreen adaptation of Default for
+  3. **Standard Touch** — a complete touchscreen adaptation of Standard for
      phones and tablets.
-  3. **International** (the original layout) — QWERTY-based: type by the Latin
+  4. **International** (the original layout) — QWERTY-based: type by the Latin
      letters printed on an ordinary keyboard. Intended for Kazakh speakers in
      Iran, the Middle East and other regions where QWERTY keyboards are common.
-  4. **International Touch** — a complete touchscreen adaptation of
+  5. **International Touch** — a complete touchscreen adaptation of
      International with the same character mapping.
-
-  **By letter frequency** is also available as an experimental layout.
-  All letters are available on the base or Shift layer.
 
   [Arabic variant details](https://github.com/Agisight/kazakh-input-data/blob/main/preview/README.md#kazakh-arabic-layout-variants).
 - **Cyrillic (`kk-Cyrl`)** — the preview keyboard is adapted from the Keyman
